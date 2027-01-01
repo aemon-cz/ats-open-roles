@@ -1,0 +1,15 @@
+{
+  "name": "ats-open-roles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open job postings of named companies on Greenhouse, Lever and Ashby boards, as CSV, JSON and RSS, updated daily",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

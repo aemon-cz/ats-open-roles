@@ -1,0 +1,243 @@
+{
+  "_about": "The boards this repository follows. One record per company, kept by the careers-page check: the company name, the careers page that showed the board, the board token, and the day of the check. vendor says which system the token belongs to. A board with checked null has not been checked yet and is not read.",
+  "boards": [
+    {
+      "company": "LaunchDarkly",
+      "careersUrl": "https://launchdarkly.com/careers/",
+      "vendor": "greenhouse",
+      "token": "launchdarkly",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Algolia",
+      "careersUrl": "https://www.algolia.com/careers",
+      "vendor": "greenhouse",
+      "token": "algolia",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Monzo",
+      "careersUrl": "https://monzo.com/careers",
+      "vendor": "greenhouse",
+      "token": "monzo",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Oura",
+      "careersUrl": "https://ouraring.com/careers",
+      "vendor": "greenhouse",
+      "token": "oura",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "AssemblyAI",
+      "careersUrl": "https://www.assemblyai.com/careers",
+      "vendor": "greenhouse",
+      "token": "assemblyai",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Mercury",
+      "careersUrl": "https://mercury.com/jobs",
+      "vendor": "greenhouse",
+      "token": "mercury",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Culture Amp",
+      "careersUrl": "https://www.cultureamp.com/company/careers",
+      "vendor": "greenhouse",
+      "token": "cultureamp",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Arc Institute",
+      "careersUrl": "https://arcinstitute.org/jobs",
+      "vendor": "greenhouse",
+      "token": "arcinstitute",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Wrike",
+      "careersUrl": "https://www.wrike.com/jobs/",
+      "vendor": "greenhouse",
+      "token": "wrike",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Sumo Logic",
+      "careersUrl": "https://www.sumologic.com/company/careers",
+      "vendor": "greenhouse",
+      "token": "sumologic",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Backblaze",
+      "careersUrl": "https://www.backblaze.com/company/jobs",
+      "vendor": "greenhouse",
+      "token": "backblaze",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Dataiku",
+      "careersUrl": "https://www.dataiku.com/company/careers",
+      "vendor": "greenhouse",
+      "token": "dataiku",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Nextdoor",
+      "careersUrl": "https://about.nextdoor.com/ca-en/careers/",
+      "vendor": "greenhouse",
+      "token": "nextdoor",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Omada Health",
+      "careersUrl": "https://www.omadahealth.com/about-us/careers",
+      "vendor": "greenhouse",
+      "token": "omadahealth",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Tripadvisor",
+      "careersUrl": "https://careers.tripadvisor.com/careers",
+      "vendor": "greenhouse",
+      "token": "tripadvisor",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "GoCardless",
+      "careersUrl": "https://gocardless.com/about/careers",
+      "vendor": "greenhouse",
+      "token": "gocardless",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "WorkOS",
+      "careersUrl": "https://workos.com/careers",
+      "vendor": "ashby",
+      "token": "workos",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Thumbtack",
+      "careersUrl": "https://careers.thumbtack.com/",
+      "vendor": "ashby",
+      "token": "thumbtack",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Eight Sleep",
+      "careersUrl": "https://www.eightsleep.com/eu/careers/",
+      "vendor": "ashby",
+      "token": "eightsleep",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Chai Discovery",
+      "careersUrl": "https://www.chaidiscovery.com/careers",
+      "vendor": "ashby",
+      "token": "chaidiscovery",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "OpenRouter",
+      "careersUrl": "https://openrouter.ai/careers",
+      "vendor": "ashby",
+      "token": "openrouter",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Granola",
+      "careersUrl": "https://www.granola.ai/jobs",
+      "vendor": "ashby",
+      "token": "granola",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Gainsight",
+      "careersUrl": "https://www.gainsight.com/company/careers/",
+      "vendor": "ashby",
+      "token": "gainsight",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Wealthsimple",
+      "careersUrl": "https://www.wealthsimple.com/en-ca/careers",
+      "vendor": "ashby",
+      "token": "wealthsimple",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Back Market",
+      "careersUrl": "https://www.backmarket.com/en-us/careers/home",
+      "vendor": "ashby",
+      "token": "backmarket",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "LiveKit",
+      "careersUrl": "https://livekit.com/careers",
+      "vendor": "ashby",
+      "token": "livekit",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Anyscale",
+      "careersUrl": "https://www.anyscale.com/careers",
+      "vendor": "ashby",
+      "token": "anyscale",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Supabase",
+      "careersUrl": "https://supabase.com/careers",
+      "vendor": "ashby",
+      "token": "supabase",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Render",
+      "careersUrl": "https://render.com/careers",
+      "vendor": "ashby",
+      "token": "render",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Amplitude",
+      "careersUrl": "https://amplitude.com/careers",
+      "vendor": "ashby",
+      "token": "amplitude",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "n8n",
+      "careersUrl": "https://n8n.io/careers/",
+      "vendor": "ashby",
+      "token": "n8n",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Trustly",
+      "careersUrl": "https://www.trustly.com/careers",
+      "vendor": "ashby",
+      "token": "trustly",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Reflection AI",
+      "careersUrl": "https://reflection.ai/careers",
+      "vendor": "ashby",
+      "token": "reflectionai",
+      "checked": "2026-12-31"
+    },
+    {
+      "company": "Roboflow",
+      "careersUrl": "https://roboflow.com/careers",
+      "vendor": "ashby",
+      "token": "roboflow",
+      "checked": "2026-12-31"
+    }
+  ]
+}
