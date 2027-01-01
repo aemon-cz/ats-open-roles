@@ -1,0 +1,80 @@
+name: Daily update
+
+on:
+  schedule:
+    # Every day at 06:23 UTC, about an hour after the helper's Apify schedule (05:10 UTC). GitHub may start it a little late.
+    - cron: "23 6 * * *"
+  # Lets you start it by hand: Actions tab > Daily update > Run workflow.
+  workflow_dispatch: {}
+
+# The job token may only write the repository's contents. Nothing else, and no secret is used anywhere.
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+env:
+  # The ID of one Apify key-value store whose access is "anyone with the ID can read", set on that store only.
+  # It lets anyone read the four files below and nothing else: the store holds only these four records, and writing
+  # or deleting needs our Apify token, which is not here.
+  STORE_ID: "EyWtfEiArBt3AJWPb"
+  # The same number as the helper's "maxJobs" input.
+  MAX_JOBS: "5000"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Fetch the four files
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$STORE_ID" | grep -Eq '^[A-Za-z0-9]{10,32}$'; then
+            echo "::error::STORE_ID is not set to a store ID"; exit 1
+          fi
+          mkdir -p incoming
+          for key in latest.json latest.csv new-today.md feed.xml; do
+            curl --fail --silent --show-error --location --max-redirs 3 --proto '=https' --proto-redir '=https' \
+              --retry 3 --retry-delay 10 --max-time 60 --max-filesize 6000000 \
+              --output "incoming/$key" "https://api.apify.com/v2/key-value-stores/${STORE_ID}/records/${key}"
+          done
+          ls -l incoming
+
+      - name: Check them
+        run: node scripts/validate.mjs incoming
+
+      - name: Commit them
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          cp incoming/latest.json data/latest.json
+          cp incoming/latest.csv data/latest.csv
+          cp incoming/new-today.md new-today.md
+          cp incoming/feed.xml feed.xml
+          rm -rf incoming
+          git add -- data/latest.json data/latest.csv new-today.md feed.xml
+          if git diff --cached --quiet; then
+            echo "No change since the last commit."; exit 0
+          fi
+          # Only these four paths may change; anything else stops the job.
+          extra="$(git status --porcelain | grep -Ev '^M  (data/latest\.json|data/latest\.csv|new-today\.md|feed\.xml)$|^A  (data/latest\.json|data/latest\.csv|new-today\.md|feed\.xml)$' || true)"
+          if [ -n "$extra" ]; then
+            echo "::error::Unexpected changes: $extra"; exit 1
+          fi
+          day="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync("data/latest.json","utf8")).updated)')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Open roles of ${day}"
+          git push --quiet "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
