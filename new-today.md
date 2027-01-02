@@ -1,6 +1,10 @@
-# New open roles: 2027-01-01
+# New open roles: 2027-01-02
 
-First day of the record: 1227 open roles of 33 companies were recorded. From the next run on, the roles that are new that day are listed here.
+0 new roles today; 1226 open roles seen today, 1227 in the file. All of them: [data/latest.csv](data/latest.csv), [data/latest.json](data/latest.json). New roles as a feed: [feed.xml](feed.xml).
+
+## Newest first
+
+No new roles today.
 
 ## Per company
 
