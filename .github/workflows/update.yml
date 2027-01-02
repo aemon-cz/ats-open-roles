@@ -2,8 +2,11 @@ name: Daily update
 
 on:
   schedule:
-    # Every day at 06:23 UTC, about an hour after the helper's Apify schedule (05:10 UTC). GitHub may start it a little late.
+    # Three tries a day, all after the helper's Apify schedule (05:10 UTC): GitHub may start a scheduled run late or drop it.
+    # A try that finds today's files already committed changes nothing.
     - cron: "23 6 * * *"
+    - cron: "47 7 * * *"
+    - cron: "37 9 * * *"
   # Lets you start it by hand: Actions tab > Daily update > Run workflow.
   workflow_dispatch: {}
 
