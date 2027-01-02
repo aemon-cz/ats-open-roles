@@ -213,6 +213,7 @@ test('the workflow: write permission on contents only, no secrets, only the four
     assert.match(wf, /^permissions:\n {2}contents: write\n\n/m);
     assert.doesNotMatch(wf, /secrets\./);
     assert.match(wf, /workflow_dispatch/);
+    assert.match(wf, /uses: actions\/checkout@[0-9a-f]{40}[^\n]*\n {8}with:\n(?: {10}#[^\n]*\n)* {10}ref: \$\{\{ github\.ref \}\}\n/, 'a run that waited starts from the newest commit');
     assert.ok(wf.indexOf('node scripts/validate.mjs incoming') < wf.indexOf('git commit'));
     assert.match(wf, /git add -- data\/latest\.json data\/latest\.csv new-today\.md feed\.xml\n/);
     for (const key of ['latest.json', 'latest.csv', 'new-today.md', 'feed.xml']) assert.ok(wf.includes(key));
