@@ -198,12 +198,21 @@ test('the command line: exit 0 for good files, 1 for a bad one', async () => {
     await assert.rejects(run(process.execPath, [path.join(here, '..', 'scripts', 'validate.mjs'), dir]), (err) => err.code === 1 && /unknown column "applyUrl"/.test(err.stderr));
 });
 
+// GitHub may drop a scheduled run, so one try a day is not enough. Too early would fetch yesterday's files, minute 0 is the busiest.
+test('the schedule: several tries a day, after the helper (05:10 UTC), before 10:00 UTC, never on the full hour', async () => {
+    const wf = await readFile(path.join(here, '..', '.github', 'workflows', 'update.yml'), 'utf8');
+    const tries = [...wf.matchAll(/^ {4}- cron: "(\d+) (\d+) \* \* \*"$/gm)].map((m) => ({ minute: Number(m[1]), hour: Number(m[2]) }));
+    assert.equal(tries.length, (wf.match(/cron:/g) || []).length, 'every cron line is a plain daily time');
+    assert.ok(tries.length >= 2, 'at least two tries a day');
+    for (const t of tries) assert.ok(t.minute > 0 && t.hour >= 6 && t.hour < 10, `${t.hour}:${t.minute}`);
+    assert.match(wf, /if git diff --cached --quiet; then\n\s+echo "No change since the last commit\."; exit 0/, 'a second try with the same files does nothing');
+});
+
 test('the workflow: write permission on contents only, no secrets, only the four paths, the validator before the commit', async () => {
     const wf = await readFile(path.join(here, '..', '.github', 'workflows', 'update.yml'), 'utf8');
     assert.match(wf, /^permissions:\n {2}contents: write\n\n/m);
     assert.doesNotMatch(wf, /secrets\./);
     assert.match(wf, /workflow_dispatch/);
-    assert.match(wf, /cron: "/);
     assert.ok(wf.indexOf('node scripts/validate.mjs incoming') < wf.indexOf('git commit'));
     assert.match(wf, /git add -- data\/latest\.json data\/latest\.csv new-today\.md feed\.xml\n/);
     for (const key of ['latest.json', 'latest.csv', 'new-today.md', 'feed.xml']) assert.ok(wf.includes(key));
